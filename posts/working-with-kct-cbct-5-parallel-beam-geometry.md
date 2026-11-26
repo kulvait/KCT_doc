@@ -53,17 +53,17 @@ The detector does not need to be orthogonal to the incoming rays. Therefore we f
 $$v_x^0 = v_x - \frac{(v_x, r)}{(r,r)} r,$$
 $$v_y^0 = v_y - \frac{(v_y, r)}{(r,r)} r.$$
 
-Since $a$ and $b$ are orthogonal to $r$, it holds $(a, v_x) = (a, v_x^0)$ and similarly for the other products, so that only the vectors $v_x^0$ and $v_y^0$ of the virtual detector orthogonal to the incoming rays matter. The vectors $a$ and $b$ lie in the plane orthogonal to $r$, which is spanned by $v_x^0$ and $v_y^0$, so they are their linear combinations. With the $3 \times 2$ matrix $V = (v_x^0, v_y^0)$ and the unknown $2 \times 2$ matrix $C$ we write
+Since $a$ and $b$ are orthogonal to $r$, it holds $(a, v_x) = (a, v_x^0)$ and similarly for the other products, so that only the vectors $v_x^0$ and $v_y^0$ of the virtual detector orthogonal to the incoming rays matter. With the $3 \times 2$ matrix $V = (v_x^0, v_y^0)$ the conditions $(a, v_x^0) = 1$, $(a, v_y^0) = 0$, $(b, v_x^0) = 0$, $(b, v_y^0) = 1$ read
 
 $$
 \begin{pmatrix}
 a^\top \\\
 b^\top
 \end{pmatrix}
-= C V^\top
+V = I.
 $$
 
-and the conditions $(a, v_x^0) = 1$, $(a, v_y^0) = 0$, $(b, v_x^0) = 0$, $(b, v_y^0) = 1$ read $C V^\top V = I$. The matrix $G = V^\top V$ is the Gram matrix of the vectors $v_x^0$ and $v_y^0$, so that
+The product $G = V^\top V$ is the Gram matrix of the vectors $v_x^0$ and $v_y^0$, which is invertible when they are linearly independent. Multiplying $G^{-1} V^\top$ by $V$ gives $G^{-1} G = I$, and the rows of $G^{-1} V^\top$ are linear combinations of $v_x^0$ and $v_y^0$, thus orthogonal to $r$. Therefore
 
 $$
 \begin{pmatrix}
@@ -79,8 +79,10 @@ b^\top
 \begin{pmatrix}
 {v_x^0}^\top \\\
 {v_y^0}^\top
-\end{pmatrix}.
+\end{pmatrix}
 $$
+
+satisfies all six conditions. Since $v_x^0$, $v_y^0$ and $r$ are linearly independent, the six linear conditions determine $a$ and $b$ uniquely, so this is the solution.
 
 In other words $a$ and $b$ form the dual basis to $v_x^0$ and $v_y^0$ in the plane orthogonal to $r$. When the vectors $v_x^0$ and $v_y^0$ are orthogonal, the Gram matrix is diagonal and we obtain
 
@@ -144,7 +146,7 @@ $$
 which represents the projection onto the detector orthogonal to the incomming rays with particular origin. It is obvious that for each tilted detector there must be one virtual orthogonal detector to the incomming rays. Let's recover what are the vectors $v_x=v_x^0$, $v_y=v_y^0$, the ray direction $r$ and origin $o$ of the virtual detector corresponding to the matrix $\mathbf{P}$.
 
 Vector $r$ or homogeneous $(r,0)$ needs to be orthogonal to the rows of matrix $\mathbf{P}$ since $\mathbf{P} (x,1)^\top$ = $\mathbf{P} (x,1)^\top + t (r,0)^\top$ for all $t \in \mathbb{R}$. Such vector is, up to the orientation,
-$$r = \frac{a \times b}{\|a \times b\|}.$$ 
+$$r = \frac{a \times b}{\lVert a \times b \rVert}.$$ 
 
 The vectors $v_x$ and $v_y$ have the property $(v_x, a) = 1$, $(v_x,b) = 0$, $(v_x,r)=0$, $(v_y,b) = 1$, $(v_y, a) = 0$, $(v_y, r)=0$. It is the same system as for $a$ and $b$ with the roles exchanged, so that $v_x$ and $v_y$ form the dual basis to $a$ and $b$ in the plane orthogonal to $r$. With the Gram matrix $H$ of the vectors $a$ and $b$ we obtain
 
@@ -169,6 +171,10 @@ $$
 For orthogonal $a$ and $b$ the vectors $v_x$ and $v_y$ are just scaled vectors $a$ and $b$, namely
 $$v_x = \frac{a}{(a,a)},$$  
 $$v_y = \frac{b}{(b,b)}.$$  
+
+The area of the pixel of the virtual detector, which is needed for the scaling of the projections, does not require to recover $v_x$ and $v_y$. Since they are the dual basis to $a$ and $b$ in the same plane, it holds in general
+
+$$\lVert v_x \times v_y \rVert = \frac{1}{\lVert a \times b \rVert}.$$
 
 Now remains to identify vector $o$ corresponding to the origin. In fact there is a line, which projects to (0,0) so that best will be to obtain minimum norm solution, which will be a linear combination of vectors a and b, whose linear span creates a subspace of dimension two, that in turn means that there exist unique decomposition of $o = \alpha a + \beta b$ for which it holds that
 $\mathbf{P} (o,1)^\top = (0,0)^\top$. For orthogonal $a$ and $b$ is the situation simplest but let's assume these vectors are not orthogonal we end up with the system with the same Gram matrix $H$
