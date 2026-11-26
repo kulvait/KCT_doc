@@ -138,15 +138,15 @@ $$(b, r) = 0, \quad (b, v_x) = 0, \quad (b, v_y) = 1.$$</p>
 <p>The detector does not need to be orthogonal to the incoming rays. Therefore we first project $v_x$ and $v_y$ onto the plane orthogonal to $r$</p>
 <p>$$v_x^0 = v_x - \frac{(v_x, r)}{(r,r)} r,$$
 $$v_y^0 = v_y - \frac{(v_y, r)}{(r,r)} r.$$</p>
-<p>Since $a$ and $b$ are orthogonal to $r$, it holds $(a, v_x) = (a, v_x^0)$ and similarly for the other products, so that only the vectors $v_x^0$ and $v_y^0$ of the virtual detector orthogonal to the incoming rays matter. The vectors $a$ and $b$ lie in the plane orthogonal to $r$, which is spanned by $v_x^0$ and $v_y^0$, so they are their linear combinations. With the $3 \times 2$ matrix $V = (v_x^0, v_y^0)$ and the unknown $2 \times 2$ matrix $C$ we write</p>
+<p>Since $a$ and $b$ are orthogonal to $r$, it holds $(a, v_x) = (a, v_x^0)$ and similarly for the other products, so that only the vectors $v_x^0$ and $v_y^0$ of the virtual detector orthogonal to the incoming rays matter. With the $3 \times 2$ matrix $V = (v_x^0, v_y^0)$ the conditions $(a, v_x^0) = 1$, $(a, v_y^0) = 0$, $(b, v_x^0) = 0$, $(b, v_y^0) = 1$ read</p>
 <p>$$
 \begin{pmatrix}
 a^\top \\
 b^\top
 \end{pmatrix}
-= C V^\top
+V = I.
 $$</p>
-<p>and the conditions $(a, v_x^0) = 1$, $(a, v_y^0) = 0$, $(b, v_x^0) = 0$, $(b, v_y^0) = 1$ read $C V^\top V = I$. The matrix $G = V^\top V$ is the Gram matrix of the vectors $v_x^0$ and $v_y^0$, so that</p>
+<p>The product $G = V^\top V$ is the Gram matrix of the vectors $v_x^0$ and $v_y^0$, which is invertible when they are linearly independent. Multiplying $G^{-1} V^\top$ by $V$ gives $G^{-1} G = I$, and the rows of $G^{-1} V^\top$ are linear combinations of $v_x^0$ and $v_y^0$, thus orthogonal to $r$. Therefore</p>
 <p>$$
 \begin{pmatrix}
 a^\top \\
@@ -161,8 +161,9 @@ b^\top
 \begin{pmatrix}
 {v_x^0}^\top \\
 {v_y^0}^\top
-\end{pmatrix}.
+\end{pmatrix}
 $$</p>
+<p>satisfies all six conditions. Since $v_x^0$, $v_y^0$ and $r$ are linearly independent, the six linear conditions determine $a$ and $b$ uniquely, so this is the solution.</p>
 <p>In other words $a$ and $b$ form the dual basis to $v_x^0$ and $v_y^0$ in the plane orthogonal to $r$. When the vectors $v_x^0$ and $v_y^0$ are orthogonal, the Gram matrix is diagonal and we obtain</p>
 <p>$$a = \frac{v_x^0}{(v_x^0,v_x^0)},$$
 $$b = \frac{v_y^0}{(v_y^0,v_y^0)}.$$</p>
@@ -222,7 +223,7 @@ b_1&amp;b_2&amp;b_3&amp;py_0
 $$
 which represents the projection onto the detector orthogonal to the incomming rays with particular origin. It is obvious that for each tilted detector there must be one virtual orthogonal detector to the incomming rays. Let's recover what are the vectors $v_x=v_x^0$, $v_y=v_y^0$, the ray direction $r$ and origin $o$ of the virtual detector corresponding to the matrix $\mathbf{P}$.</p>
 <p>Vector $r$ or homogeneous $(r,0)$ needs to be orthogonal to the rows of matrix $\mathbf{P}$ since $\mathbf{P} (x,1)^\top$ = $\mathbf{P} (x,1)^\top + t (r,0)^\top$ for all $t \in \mathbb{R}$. Such vector is, up to the orientation,
-$$r = \frac{a \times b}{|a \times b|}.$$ </p>
+$$r = \frac{a \times b}{\lVert a \times b \rVert}.$$ </p>
 <p>The vectors $v_x$ and $v_y$ have the property $(v_x, a) = 1$, $(v_x,b) = 0$, $(v_x,r)=0$, $(v_y,b) = 1$, $(v_y, a) = 0$, $(v_y, r)=0$. It is the same system as for $a$ and $b$ with the roles exchanged, so that $v_x$ and $v_y$ form the dual basis to $a$ and $b$ in the plane orthogonal to $r$. With the Gram matrix $H$ of the vectors $a$ and $b$ we obtain</p>
 <p>$$
 \begin{pmatrix}
@@ -244,6 +245,8 @@ $$</p>
 <p>For orthogonal $a$ and $b$ the vectors $v_x$ and $v_y$ are just scaled vectors $a$ and $b$, namely
 $$v_x = \frac{a}{(a,a)},$$<br>
 $$v_y = \frac{b}{(b,b)}.$$  </p>
+<p>The area of the pixel of the virtual detector, which is needed for the scaling of the projections, does not require to recover $v_x$ and $v_y$. Since they are the dual basis to $a$ and $b$ in the same plane, it holds in general</p>
+<p>$$\lVert v_x \times v_y \rVert = \frac{1}{\lVert a \times b \rVert}.$$</p>
 <p>Now remains to identify vector $o$ corresponding to the origin. In fact there is a line, which projects to (0,0) so that best will be to obtain minimum norm solution, which will be a linear combination of vectors a and b, whose linear span creates a subspace of dimension two, that in turn means that there exist unique decomposition of $o = \alpha a + \beta b$ for which it holds that
 $\mathbf{P} (o,1)^\top = (0,0)^\top$. For orthogonal $a$ and $b$ is the situation simplest but let's assume these vectors are not orthogonal we end up with the system with the same Gram matrix $H$
 $$ \begin{pmatrix}
@@ -306,7 +309,7 @@ MathJax.Hub.Config({
     }
 });
 </script></article><!--End of body content--><footer id="footer">
-            Contents © 2026         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-$15-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
+            Contents © 2026         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-%2415-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
 KCT framework itself is licensed under the terms of GNU GPL3 license. <br>
 Any data provided on this site or within the KCT framework may be subject to different licensing arrangements.
 

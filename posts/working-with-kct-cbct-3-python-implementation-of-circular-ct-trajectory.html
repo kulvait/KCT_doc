@@ -92,7 +92,7 @@ Version of <a href="https://github.com/kulvait/KCT_denpy">denpy</a> package must
 </pre></div>
 
 <p>Then into your .bashrc you can add the following</p>
-<div class="code"><pre class="code literal-block"><span class="k">export</span><span class="w"> </span><span class="n">PATH</span><span class="o">=$</span><span class="n">PATH</span><span class="p">:</span><span class="o">~/</span><span class="n">KCT_bin</span><span class="p">::</span><span class="o">~/</span><span class="n">KCT_scripts</span>
+<div class="code"><pre class="code literal-block"><span class="k">export</span><span class="w"> </span><span class="n">PATH</span><span class="o">=$</span><span class="n">PATH</span><span class="p">:</span><span class="o">~/</span><span class="n">KCT_bin</span><span class="p">::</span><span class="o">~/</span><span class="n">KCT_scripts</span><span class="w"></span>
 </pre></div>
 
 <p>Then you shall also install <a href="https://github.com/kulvait/KCT_denpy">denpy</a></p>
@@ -149,26 +149,26 @@ Version of <a href="https://github.com/kulvait/KCT_denpy">denpy</a> package must
 <p>On the last line you can see how easy is to convert <code>numpy.ndarray</code> into the DEN by one call. </p>
 <p>Using the script, we produce the camera matrices we need for given trajectory setup.
 To remind you the parameters let's have a look to the <code>CM.den.params</code> file</p>
-<div class="code"><pre class="code literal-block"><span class="p">{</span>
-<span class="w">  </span><span class="nt">"_json_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Created using KCT script createCameraMatricesForCircularScanTrajectory.py"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"force"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"number_of_angles"</span><span class="p">:</span><span class="w"> </span><span class="mi">360</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"omega_zero"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"outputMatrixFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CM.den"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"pixel_offsetx"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"pixel_offsety"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"pixel_sizex"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.616</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"pixel_sizey"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.616</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"projection_sizex"</span><span class="p">:</span><span class="w"> </span><span class="mi">616</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"projection_sizey"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source_to_detector"</span><span class="p">:</span><span class="w"> </span><span class="mf">1198.0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source_to_isocenter"</span><span class="p">:</span><span class="w"> </span><span class="mf">749.0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"write_params_file"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-<span class="p">}</span>
+<div class="code"><pre class="code literal-block"><span class="p">{</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"_json_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Created using KCT script createCameraMatricesForCircularScanTrajectory.py"</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"force"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"number_of_angles"</span><span class="p">:</span><span class="w"> </span><span class="mi">360</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"omega_zero"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"outputMatrixFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CM.den"</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"pixel_offsetx"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"pixel_offsety"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"pixel_sizex"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.616</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"pixel_sizey"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.616</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"projection_sizex"</span><span class="p">:</span><span class="w"> </span><span class="mi">616</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"projection_sizey"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"source_to_detector"</span><span class="p">:</span><span class="w"> </span><span class="mf">1198.0</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"source_to_isocenter"</span><span class="p">:</span><span class="w"> </span><span class="mf">749.0</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">"write_params_file"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
 </pre></div>
 
 <p>So that we can check which particular parameters were used to create our trajectory. To dig deeper, I have written <code>dentk-mathinfo</code> as part of the dentk package. We can check decompose our matrices and check properties such as source position of first few frames by running </p>
-<div class="code"><pre class="code literal-block">dentk-matinfo<span class="w"> </span>CM.den<span class="w"> </span>-f<span class="w"> </span><span class="m">0</span>-5
+<div class="code"><pre class="code literal-block">dentk-matinfo CM.den -f <span class="m">0</span>-5
 </pre></div>
 
 <p>with the following output</p>
@@ -236,7 +236,7 @@ MathJax.Hub.Config({
     }
 });
 </script></article><!--End of body content--><footer id="footer">
-            Contents © 2026         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-$15-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
+            Contents © 2026         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-%2415-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
 KCT framework itself is licensed under the terms of GNU GPL3 license. <br>
 Any data provided on this site or within the KCT framework may be subject to different licensing arrangements.
 

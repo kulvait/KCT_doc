@@ -78,55 +78,55 @@ bg-dark
 <h4>Supported Element Types and Byte Sizes</h4>
 <table>
 <thead><tr>
-<th style="text-align: left;">Element type</th>
-<th style="text-align: center;">ID</th>
-<th style="text-align: right;">Byte Size</th>
+<th align="left">Element type</th>
+<th align="center">ID</th>
+<th align="right">Byte Size</th>
 </tr></thead>
 <tbody>
 <tr>
-<td style="text-align: left;">UINT16</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: right;">2</td>
+<td align="left">UINT16</td>
+<td align="center">0</td>
+<td align="right">2</td>
 </tr>
 <tr>
-<td style="text-align: left;">INT16</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: right;">2</td>
+<td align="left">INT16</td>
+<td align="center">1</td>
+<td align="right">2</td>
 </tr>
 <tr>
-<td style="text-align: left;">UINT32</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: right;">4</td>
+<td align="left">UINT32</td>
+<td align="center">2</td>
+<td align="right">4</td>
 </tr>
 <tr>
-<td style="text-align: left;">INT32</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: right;">4</td>
+<td align="left">INT32</td>
+<td align="center">3</td>
+<td align="right">4</td>
 </tr>
 <tr>
-<td style="text-align: left;">UINT64</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: right;">8</td>
+<td align="left">UINT64</td>
+<td align="center">4</td>
+<td align="right">8</td>
 </tr>
 <tr>
-<td style="text-align: left;">INT64</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: right;">8</td>
+<td align="left">INT64</td>
+<td align="center">5</td>
+<td align="right">8</td>
 </tr>
 <tr>
-<td style="text-align: left;">FLOAT32</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: right;">4</td>
+<td align="left">FLOAT32</td>
+<td align="center">6</td>
+<td align="right">4</td>
 </tr>
 <tr>
-<td style="text-align: left;">FLOAT64</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: right;">8</td>
+<td align="left">FLOAT64</td>
+<td align="center">7</td>
+<td align="right">8</td>
 </tr>
 <tr>
-<td style="text-align: left;">UINT8</td>
-<td style="text-align: center;">8</td>
-<td style="text-align: right;">1</td>
+<td align="left">UINT8</td>
+<td align="center">8</td>
+<td align="right">1</td>
 </tr>
 </tbody>
 </table>
@@ -189,21 +189,21 @@ bg-dark
 </blockquote>
 <h4>Example Java Code for DataType Enumeration</h4>
 <p>The supported element types and their corresponding byte sizes are listed below:</p>
-<div class="code"><pre class="code literal-block"><span class="kd">public</span><span class="w"> </span><span class="kd">enum</span><span class="w"> </span><span class="n">DenDataType</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">UINT16</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w">   </span><span class="c1">// 0</span>
-<span class="w">    </span><span class="n">INT16</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w">    </span><span class="c1">// 1</span>
-<span class="w">    </span><span class="n">UINT32</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w">   </span><span class="c1">// 2</span>
-<span class="w">    </span><span class="n">INT32</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w">    </span><span class="c1">// 3</span>
-<span class="w">    </span><span class="n">UINT64</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w">   </span><span class="c1">// 4</span>
-<span class="w">    </span><span class="n">INT64</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w">    </span><span class="c1">// 5</span>
-<span class="w">    </span><span class="n">FLOAT32</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w">  </span><span class="c1">// 6</span>
-<span class="w">    </span><span class="n">FLOAT64</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w">  </span><span class="c1">// 7</span>
-<span class="w">    </span><span class="n">UINT8</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">    </span><span class="c1">// 8</span>
+<div class="code"><pre class="code literal-block"><span class="kd">public</span><span class="w"> </span><span class="kd">enum</span><span class="w"> </span><span class="n">DenDataType</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">UINT16</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w">   </span><span class="c1">// 0</span><span class="w"></span>
+<span class="w">    </span><span class="n">INT16</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w">    </span><span class="c1">// 1</span><span class="w"></span>
+<span class="w">    </span><span class="n">UINT32</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w">   </span><span class="c1">// 2</span><span class="w"></span>
+<span class="w">    </span><span class="n">INT32</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w">    </span><span class="c1">// 3</span><span class="w"></span>
+<span class="w">    </span><span class="n">UINT64</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w">   </span><span class="c1">// 4</span><span class="w"></span>
+<span class="w">    </span><span class="n">INT64</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w">    </span><span class="c1">// 5</span><span class="w"></span>
+<span class="w">    </span><span class="n">FLOAT32</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w">  </span><span class="c1">// 6</span><span class="w"></span>
+<span class="w">    </span><span class="n">FLOAT64</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w">  </span><span class="c1">// 7</span><span class="w"></span>
+<span class="w">    </span><span class="n">UINT8</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">    </span><span class="c1">// 8</span><span class="w"></span>
 
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">byteSize</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="nf">DenDataType</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">byteSize</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">byteSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">byteSize</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getSize</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">byteSize</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="p">}</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">byteSize</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="nf">DenDataType</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">byteSize</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">byteSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">byteSize</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getSize</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">byteSize</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
 </pre></div>
 
 <h3>Legacy DEN Format</h3>
@@ -257,7 +257,7 @@ MathJax.Hub.Config({
     }
 });
 </script></article><!--End of body content--><footer id="footer">
-            Contents © 2026         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-$15-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
+            Contents © 2026         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-%2415-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
 KCT framework itself is licensed under the terms of GNU GPL3 license. <br>
 Any data provided on this site or within the KCT framework may be subject to different licensing arrangements.
 

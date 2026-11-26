@@ -3,7 +3,7 @@
 &lt;a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"&gt;&lt;img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png" /&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/a&gt;&lt;span xmlns:dct="http://purl.org/dc/terms/" property="dct:title"&gt;KCT framework wiki and blog&lt;/span&gt; by &lt;span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName"&gt;Vojtěch Kulvait&lt;/span&gt; is licensed under a &lt;a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"&gt;Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License&lt;/a&gt;. &lt;br/&gt;
 KCT framework itself is licensed under the terms of GNU GPL3 license. &lt;br/&gt;
 Any data provided on this site or within the KCT framework may be subject to different licensing arrangements.
-</copyright><lastBuildDate>Thu, 26 Nov 2026 21:30:50 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Working with KCT CBCT 6 Parallel beam geometry 2D</title><link>https://kulvait.github.io/KCT_doc/posts/working-with-kct-cbct-6-parallel-beam-geometry-2d.html</link><dc:creator>VK</dc:creator><description>&lt;p&gt;In the &lt;a href="https://kulvait.github.io/KCT_doc/posts/working-with-kct-cbct-5-parallel-beam-geometry.html"&gt;last chapter&lt;/a&gt; I have introduced concept of afine transform represented by projection matrix for parallel beam geometry for 3D -&amp;gt; 2D transform with the general detector, whose axes do not need to be orthogonal. Here I deal with two simplifications. First with the detector with orthogonal axes rotating around the z axis, which is the usual tomographic setup. Then with the specific case of 2D -&amp;gt; 1D transform used by the PBCT2D projector, including the way how to encode a rotation axis that is not aligned with the detector columns.&lt;/p&gt;
+</copyright><lastBuildDate>Thu, 26 Nov 2026 23:11:39 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Working with KCT CBCT 6 Parallel beam geometry 2D</title><link>https://kulvait.github.io/KCT_doc/posts/working-with-kct-cbct-6-parallel-beam-geometry-2d.html</link><dc:creator>VK</dc:creator><description>&lt;p&gt;In the &lt;a href="https://kulvait.github.io/KCT_doc/posts/working-with-kct-cbct-5-parallel-beam-geometry.html"&gt;last chapter&lt;/a&gt; I have introduced concept of afine transform represented by projection matrix for parallel beam geometry for 3D -&amp;gt; 2D transform with the general detector, whose axes do not need to be orthogonal. Here I deal with two simplifications. First with the detector with orthogonal axes rotating around the z axis, which is the usual tomographic setup. Then with the specific case of 2D -&amp;gt; 1D transform used by the PBCT2D projector, including the way how to encode a rotation axis that is not aligned with the detector columns.&lt;/p&gt;
 &lt;h2&gt;Orthogonal detector rotating around the z axis&lt;/h2&gt;
 &lt;p&gt;Let the rotation axis be the z axis and let $\theta$ be the angle of the Radon transform measured counterclockwise from the x axis, see also &lt;a href="https://kulvait.github.io/KCT_doc/posts/tomographic-notes-1-geometric-conventions.html"&gt;geometric conventions&lt;/a&gt;. We denote $D_X$ and $D_Y$ the unit vectors along increasing PX and PY. In the material CT convention the detector rows PY grow with z&lt;/p&gt;
 &lt;p&gt;$$D_X = (\cos \theta, \sin \theta, 0), \quad D_Y = (0, 0, 1).$$&lt;/p&gt;
@@ -112,15 +112,15 @@ $$(b, r) = 0, \quad (b, v_x) = 0, \quad (b, v_y) = 1.$$&lt;/p&gt;
 &lt;p&gt;The detector does not need to be orthogonal to the incoming rays. Therefore we first project $v_x$ and $v_y$ onto the plane orthogonal to $r$&lt;/p&gt;
 &lt;p&gt;$$v_x^0 = v_x - \frac{(v_x, r)}{(r,r)} r,$$
 $$v_y^0 = v_y - \frac{(v_y, r)}{(r,r)} r.$$&lt;/p&gt;
-&lt;p&gt;Since $a$ and $b$ are orthogonal to $r$, it holds $(a, v_x) = (a, v_x^0)$ and similarly for the other products, so that only the vectors $v_x^0$ and $v_y^0$ of the virtual detector orthogonal to the incoming rays matter. The vectors $a$ and $b$ lie in the plane orthogonal to $r$, which is spanned by $v_x^0$ and $v_y^0$, so they are their linear combinations. With the $3 \times 2$ matrix $V = (v_x^0, v_y^0)$ and the unknown $2 \times 2$ matrix $C$ we write&lt;/p&gt;
+&lt;p&gt;Since $a$ and $b$ are orthogonal to $r$, it holds $(a, v_x) = (a, v_x^0)$ and similarly for the other products, so that only the vectors $v_x^0$ and $v_y^0$ of the virtual detector orthogonal to the incoming rays matter. With the $3 \times 2$ matrix $V = (v_x^0, v_y^0)$ the conditions $(a, v_x^0) = 1$, $(a, v_y^0) = 0$, $(b, v_x^0) = 0$, $(b, v_y^0) = 1$ read&lt;/p&gt;
 &lt;p&gt;$$
 \begin{pmatrix}
 a^\top \\
 b^\top
 \end{pmatrix}
-= C V^\top
+V = I.
 $$&lt;/p&gt;
-&lt;p&gt;and the conditions $(a, v_x^0) = 1$, $(a, v_y^0) = 0$, $(b, v_x^0) = 0$, $(b, v_y^0) = 1$ read $C V^\top V = I$. The matrix $G = V^\top V$ is the Gram matrix of the vectors $v_x^0$ and $v_y^0$, so that&lt;/p&gt;
+&lt;p&gt;The product $G = V^\top V$ is the Gram matrix of the vectors $v_x^0$ and $v_y^0$, which is invertible when they are linearly independent. Multiplying $G^{-1} V^\top$ by $V$ gives $G^{-1} G = I$, and the rows of $G^{-1} V^\top$ are linear combinations of $v_x^0$ and $v_y^0$, thus orthogonal to $r$. Therefore&lt;/p&gt;
 &lt;p&gt;$$
 \begin{pmatrix}
 a^\top \\
@@ -135,8 +135,9 @@ b^\top
 \begin{pmatrix}
 {v_x^0}^\top \\
 {v_y^0}^\top
-\end{pmatrix}.
+\end{pmatrix}
 $$&lt;/p&gt;
+&lt;p&gt;satisfies all six conditions. Since $v_x^0$, $v_y^0$ and $r$ are linearly independent, the six linear conditions determine $a$ and $b$ uniquely, so this is the solution.&lt;/p&gt;
 &lt;p&gt;In other words $a$ and $b$ form the dual basis to $v_x^0$ and $v_y^0$ in the plane orthogonal to $r$. When the vectors $v_x^0$ and $v_y^0$ are orthogonal, the Gram matrix is diagonal and we obtain&lt;/p&gt;
 &lt;p&gt;$$a = \frac{v_x^0}{(v_x^0,v_x^0)},$$
 $$b = \frac{v_y^0}{(v_y^0,v_y^0)}.$$&lt;/p&gt;
@@ -198,7 +199,7 @@ b_1&amp;amp;b_2&amp;amp;b_3&amp;amp;py_0
 $$
 which represents the projection onto the detector orthogonal to the incomming rays with particular origin. It is obvious that for each tilted detector there must be one virtual orthogonal detector to the incomming rays. Let's recover what are the vectors $v_x=v_x^0$, $v_y=v_y^0$, the ray direction $r$ and origin $o$ of the virtual detector corresponding to the matrix $\mathbf{P}$.&lt;/p&gt;
 &lt;p&gt;Vector $r$ or homogeneous $(r,0)$ needs to be orthogonal to the rows of matrix $\mathbf{P}$ since $\mathbf{P} (x,1)^\top$ = $\mathbf{P} (x,1)^\top + t (r,0)^\top$ for all $t \in \mathbb{R}$. Such vector is, up to the orientation,
-$$r = \frac{a \times b}{|a \times b|}.$$ &lt;/p&gt;
+$$r = \frac{a \times b}{\lVert a \times b \rVert}.$$ &lt;/p&gt;
 &lt;p&gt;The vectors $v_x$ and $v_y$ have the property $(v_x, a) = 1$, $(v_x,b) = 0$, $(v_x,r)=0$, $(v_y,b) = 1$, $(v_y, a) = 0$, $(v_y, r)=0$. It is the same system as for $a$ and $b$ with the roles exchanged, so that $v_x$ and $v_y$ form the dual basis to $a$ and $b$ in the plane orthogonal to $r$. With the Gram matrix $H$ of the vectors $a$ and $b$ we obtain&lt;/p&gt;
 &lt;p&gt;$$
 \begin{pmatrix}
@@ -220,6 +221,8 @@ $$&lt;/p&gt;
 &lt;p&gt;For orthogonal $a$ and $b$ the vectors $v_x$ and $v_y$ are just scaled vectors $a$ and $b$, namely
 $$v_x = \frac{a}{(a,a)},$$&lt;br&gt;
 $$v_y = \frac{b}{(b,b)}.$$  &lt;/p&gt;
+&lt;p&gt;The area of the pixel of the virtual detector, which is needed for the scaling of the projections, does not require to recover $v_x$ and $v_y$. Since they are the dual basis to $a$ and $b$ in the same plane, it holds in general&lt;/p&gt;
+&lt;p&gt;$$\lVert v_x \times v_y \rVert = \frac{1}{\lVert a \times b \rVert}.$$&lt;/p&gt;
 &lt;p&gt;Now remains to identify vector $o$ corresponding to the origin. In fact there is a line, which projects to (0,0) so that best will be to obtain minimum norm solution, which will be a linear combination of vectors a and b, whose linear span creates a subspace of dimension two, that in turn means that there exist unique decomposition of $o = \alpha a + \beta b$ for which it holds that
 $\mathbf{P} (o,1)^\top = (0,0)^\top$. For orthogonal $a$ and $b$ is the situation simplest but let's assume these vectors are not orthogonal we end up with the system with the same Gram matrix $H$
 $$ \begin{pmatrix}
@@ -269,7 +272,7 @@ Version of &lt;a href="https://github.com/kulvait/KCT_denpy"&gt;denpy&lt;/a&gt; 
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Then into your .bashrc you can add the following&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="k"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;PATH&lt;/span&gt;&lt;span class="o"&gt;=$&lt;/span&gt;&lt;span class="n"&gt;PATH&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;~/&lt;/span&gt;&lt;span class="n"&gt;KCT_bin&lt;/span&gt;&lt;span class="p"&gt;::&lt;/span&gt;&lt;span class="o"&gt;~/&lt;/span&gt;&lt;span class="n"&gt;KCT_scripts&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="k"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;PATH&lt;/span&gt;&lt;span class="o"&gt;=$&lt;/span&gt;&lt;span class="n"&gt;PATH&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;~/&lt;/span&gt;&lt;span class="n"&gt;KCT_bin&lt;/span&gt;&lt;span class="p"&gt;::&lt;/span&gt;&lt;span class="o"&gt;~/&lt;/span&gt;&lt;span class="n"&gt;KCT_scripts&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Then you shall also install &lt;a href="https://github.com/kulvait/KCT_denpy"&gt;denpy&lt;/a&gt;&lt;/p&gt;
@@ -326,26 +329,26 @@ Version of &lt;a href="https://github.com/kulvait/KCT_denpy"&gt;denpy&lt;/a&gt; 
 &lt;p&gt;On the last line you can see how easy is to convert &lt;code&gt;numpy.ndarray&lt;/code&gt; into the DEN by one call. &lt;/p&gt;
 &lt;p&gt;Using the script, we produce the camera matrices we need for given trajectory setup.
 To remind you the parameters let's have a look to the &lt;code&gt;CM.den.params&lt;/code&gt; file&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"_json_message"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"Created using KCT script createCameraMatricesForCircularScanTrajectory.py"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"force"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;true&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"number_of_angles"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;360&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"omega_zero"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"outputMatrixFile"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"CM.den"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_offsetx"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_offsety"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_sizex"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.616&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_sizey"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.616&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"projection_sizex"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;616&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"projection_sizey"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;480&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"source_to_detector"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;1198.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"source_to_isocenter"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;749.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"write_params_file"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;true&lt;/span&gt;
-&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"_json_message"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"Created using KCT script createCameraMatricesForCircularScanTrajectory.py"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"force"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;true&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"number_of_angles"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;360&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"omega_zero"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"outputMatrixFile"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"CM.den"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_offsetx"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_offsety"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_sizex"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.616&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"pixel_sizey"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.616&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"projection_sizex"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;616&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"projection_sizey"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;480&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"source_to_detector"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;1198.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"source_to_isocenter"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;749.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"write_params_file"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;true&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;So that we can check which particular parameters were used to create our trajectory. To dig deeper, I have written &lt;code&gt;dentk-mathinfo&lt;/code&gt; as part of the dentk package. We can check decompose our matrices and check properties such as source position of first few frames by running &lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;dentk-matinfo&lt;span class="w"&gt; &lt;/span&gt;CM.den&lt;span class="w"&gt; &lt;/span&gt;-f&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;-5
+&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;dentk-matinfo CM.den -f &lt;span class="m"&gt;0&lt;/span&gt;-5
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;with the following output&lt;/p&gt;
@@ -504,13 +507,13 @@ $$&lt;/p&gt;
 &lt;p&gt;In the post today, I explain how to import files in DICOM into the DEN format that is used within the framework. I use the data from the public repository.&lt;/p&gt;
 &lt;h3&gt;Example dataset&lt;/h3&gt;
 &lt;p&gt;I have choosen a publicly available dataset from &lt;a href="https://public.cancerimagingarchive.net/"&gt;The Cancer Imaging Archive&lt;/a&gt; containing a brain CT scan, ID TCGA-19-1787. To download this dataset I followed the procedure described on &lt;a href="https://wiki.cancerimagingarchive.net/display/NBIA/Downloading+TCIA+Images"&gt;The Cancer Imaging Archive page&lt;/a&gt;. It is needed to instal their application NBIA Data Retriever and provide it with the information in the &lt;code&gt;manifest-1631446347856.tcia&lt;/code&gt; file, which must contain the following&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="n"&gt;downloadServerUrl&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;https&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;//&lt;/span&gt;&lt;span class="n"&gt;public&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cancerimagingarchive&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;net&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;nbia&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;download&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;servlet&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;DownloadServlet&lt;/span&gt;
-&lt;span class="n"&gt;includeAnnotation&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="bp"&gt;true&lt;/span&gt;
-&lt;span class="n"&gt;noOfrRetry&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;
-&lt;span class="n"&gt;databasketId&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;manifest&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;1631446347856.&lt;/span&gt;&lt;span class="n"&gt;tcia&lt;/span&gt;
-&lt;span class="n"&gt;manifestVersion&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mf"&gt;3.0&lt;/span&gt;
-&lt;span class="n"&gt;ListOfSeriesToDownload&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;
-&lt;span class="mf"&gt;1.3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;6.1&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;4.1&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;14519.5&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;2.1&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;5826.4001&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mi"&gt;312669389023517091391958251391&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="n"&gt;downloadServerUrl&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;https&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;//&lt;/span&gt;&lt;span class="n"&gt;public&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cancerimagingarchive&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;net&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;nbia&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;download&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;servlet&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;DownloadServlet&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="n"&gt;includeAnnotation&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="bp"&gt;true&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="n"&gt;noOfrRetry&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="n"&gt;databasketId&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;manifest&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;1631446347856.&lt;/span&gt;&lt;span class="n"&gt;tcia&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="n"&gt;manifestVersion&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mf"&gt;3.0&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="n"&gt;ListOfSeriesToDownload&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="mf"&gt;1.3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;6.1&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;4.1&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;14519.5&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;2.1&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mf"&gt;5826.4001&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="mi"&gt;312669389023517091391958251391&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Example dataset is published under the terms of &lt;a href="http://creativecommons.org/licenses/by/3.0/"&gt;Creative Commons Attribution 3.0 Unported License&lt;/a&gt; and the &lt;a href="https://kulvait.github.io/KCT_doc/license-tcga-gbm.html"&gt;following terms&lt;/a&gt;. This licencing apply to any user even the user of the derived data, which I publish here in scope of this demonstration in &lt;a href="https://github.com/kulvait/KCT_den_file_opener/releases/download/v1.1.1/ExampleVolumeKCT_TCGA-19-1787.tar.xf"&gt;Example Volume TCGA-19-1787&lt;/a&gt;.&lt;/p&gt;
@@ -519,17 +522,17 @@ From the DICOM headers we can see that it is a scan on SIEMENS Sensation Cardiac
 &lt;h3&gt;Conversion of DICOM series to DEN format&lt;/h3&gt;
 &lt;p&gt;For the purpose of this example, we have to transform the DICOM dataset into the &lt;a href="https://kulvait.github.io/KCT_doc/den-format.html"&gt;DEN format&lt;/a&gt;, which is used by KCT framework. We do it using &lt;a href="https://github.com/kulvait/KCT_denpy"&gt;KCT_denpy package&lt;/a&gt;. This package allow us to convert between the representations of the volume data as numpy.ndarray, DEN file or DICOM series. Internally it uses the package pydicom to read DICOM data.&lt;/p&gt;
 &lt;p&gt;For the conversion, I have created a simple script &lt;code&gt;[DICOMTODEN.py](https://github.com/kulvait/KCT_scripts/blob/master/DICOMTODEN.py)&lt;/code&gt;. The command to convert the data to the DEN format will then be&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;DICOMTODEN.py&lt;span class="w"&gt; &lt;/span&gt;--force&lt;span class="w"&gt; &lt;/span&gt;--dicom-file-suffix&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"dcm"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;DICOM&lt;span class="w"&gt; &lt;/span&gt;DEN_HU
+&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;DICOMTODEN.py --force --dicom-file-suffix &lt;span class="s2"&gt;"dcm"&lt;/span&gt; DICOM DEN_HU
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;After you run this command, the new directory &lt;code&gt;DEN_HU&lt;/code&gt; will be created, which contains file &lt;code&gt;Series_00.den&lt;/code&gt;. This is a converted DICOM file into the DEN format. To vizualize the volume can be used &lt;a href="https://github.com/kulvait/KCT_den_file_opener/releases/download/v1.1.1/KCT_Den_File_Opener-1.1.1.jar"&gt;KCT Den file opener&lt;/a&gt;, a plugin of &lt;a href="https://imagej.nih.gov/ij/"&gt;ImageJ&lt;/a&gt; viewer that works also with &lt;a href="https://imagej.net/software/fiji/"&gt;Fiji&lt;/a&gt;. It is sufficient to put a file KCT_Den_File_Opener-1.1.1.jar into the .imagej/plugins configuration directory of ImageJ. Then simpy select &lt;code&gt;File-&amp;gt;Open DEN ..&lt;/code&gt; and navigate to &lt;code&gt;Series_00.den&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;You can notice that the values are integers starting from $-1024$ in the areas of the air up to values greater than $1000$ in the dense bone areas. These are in (Hounsfield units)[https://en.wikipedia.org/wiki/Hounsfield_scale], which are good for the physicans to compare tissue contrasts in a convenient scale, but they do not represent raw attenuation values. To do a projection of the data using KCT or reconstruction of these projections, we need raw attenuation values.&lt;/p&gt;
 &lt;p&gt;Conversion between Hounsfield units and raw attenuation values is possible using (KCT dentk toolkit)[https://github.com/kulvait/KCT_dentk]. Install the tool &lt;code&gt;dentk-fromhu&lt;/code&gt; to your path and then the conversion can be done either by calling&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;dentk-fromhu&lt;span class="w"&gt; &lt;/span&gt;Series_00.den&lt;span class="w"&gt; &lt;/span&gt;Series_00.raw
+&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;dentk-fromhu Series_00.den Series_00.raw
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;or using the script &lt;code&gt;DICOMTODEN.py&lt;/code&gt; to internally call &lt;code&gt;dentk-fromhu&lt;/code&gt; and to produce raw attenuations&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;DICOMTODEN.py&lt;span class="w"&gt; &lt;/span&gt;--force&lt;span class="w"&gt; &lt;/span&gt;--dicom-file-suffix&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"dcm"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;--convert-hu-to-raw&lt;span class="w"&gt; &lt;/span&gt;--base2&lt;span class="w"&gt; &lt;/span&gt;DICOM&lt;span class="w"&gt; &lt;/span&gt;DEN_RAW
+&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;DICOMTODEN.py --force --dicom-file-suffix &lt;span class="s2"&gt;"dcm"&lt;/span&gt; --convert-hu-to-raw --base2 DICOM DEN_RAW
 &lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;There are two caveats. First for the conversion is important the attenuation value of the water, which in Hounsfield units is exactly $0$. By default the conversion will be performed in the same way as with the setting &lt;code&gt;--water-value 0.027&lt;/code&gt;. If you know the exact attenuation value of the water for given scanner, feel free to change it.&lt;/p&gt;
