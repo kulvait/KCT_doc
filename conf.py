@@ -985,7 +985,7 @@ Any data provided on this site or within the KCT framework may be subject to dif
 
 # A small copyright notice for the page footer (in HTML).
 # (translatable)
-CONTENT_FOOTER = 'Contents &copy; {date}         <a href="mailto:{email}">{author}</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br/> {license}'
+CONTENT_FOOTER = 'Contents &copy; {date}         <a href="mailto:{email}">{author}</a> - <a href="https://kulvait.github.io/donate/?amount=15&currency=USD"> <img src="https://img.shields.io/badge/donate-$15-blue.svg" alt="Thank you"> </a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br/> {license}'
 
 # Things that will be passed to CONTENT_FOOTER.format().  This is done
 # for translatability, as dicts are not formattable.  Nikola will
@@ -1085,12 +1085,12 @@ DEPLOY_DRAFTS = False
 
 # If you want support for the $.$ syntax (which may conflict with running
 # text!), just use this config:
-MATHJAX_CONFIG = """
+MATHJAX_CONFIG = r"""
 <script type="text/x-mathjax-config">
 MathJax.Hub.Config({
     tex2jax: {
-        inlineMath: [ ['$','$'], ["\\\(","\\\)"] ],
-        displayMath: [ ['$$','$$'], ["\\\[","\\\]"] ],
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
         processEscapes: true
     },
     displayAlign: 'center', // Change this to 'left' if you want left-aligned equations.
