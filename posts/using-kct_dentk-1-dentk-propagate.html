@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://kulvait.github.io/KCT_doc/posts/using-kct_dentk-1-dentk-propagate.html">
 <!--[if lt IE 9]><script src="../assets/js/html5.js"></script><![endif]--><meta name="author" content="VK">
 <link rel="prev" href="tomographic-notes-1-geometric-conventions.html" title="Tomographic notes 1 Geometric conventions" type="text/html">
+<link rel="next" href="working-with-kct-cbct-6-parallel-beam-geometry-2d.html" title="Working with KCT CBCT 6 Parallel beam geometry 2D" type="text/html">
 <meta property="og:site_name" content="KCT framework">
 <meta property="og:title" content="Using KCT_dentk 1: dentk-propagate">
 <meta property="og:url" content="https://kulvait.github.io/KCT_doc/posts/using-kct_dentk-1-dentk-propagate.html">
@@ -117,16 +118,17 @@ where $I$ is positive real intensity, $\Phi$ is real phase shift and $A = \sqrt{
 <p><code>output_intensity</code></p>
 <p><code>output_phase</code></p>
 <p>If you were interested, I use euler formula to construct complex envelope by the following code</p>
-<pre class="code literal-block"><span class="w">        </span><span class="nc">float</span><span class="w"> </span><span class="n">intensity</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="p">,</span><span class="w"> </span><span class="n">amplitude</span><span class="p">;</span><span class="w"></span>
-<span class="w">        </span><span class="n">IDX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dimx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PY</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PX</span><span class="p">;</span><span class="w"></span>
-<span class="w">        </span><span class="n">IDX_padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dimx_padded</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PY</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PX</span><span class="p">;</span><span class="w"></span>
+<div class="code"><pre class="code literal-block"><span class="w">        </span><span class="nc">float</span><span class="w"> </span><span class="n">intensity</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="p">,</span><span class="w"> </span><span class="n">amplitude</span><span class="p">;</span>
+<span class="w">        </span><span class="n">IDX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dimx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PY</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PX</span><span class="p">;</span>
+<span class="w">        </span><span class="n">IDX_padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dimx_padded</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PY</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PX</span><span class="p">;</span>
 <span class="w">        </span><span class="n">intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPU_intensity</span><span class="o">[</span><span class="n">IDX</span><span class="o">]</span><span class="p">;</span><span class="w"> </span>
-<span class="w">        </span><span class="n">phase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPU_phase</span><span class="o">[</span><span class="n">IDX</span><span class="o">]</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">phase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPU_phase</span><span class="o">[</span><span class="n">IDX</span><span class="o">]</span><span class="p">;</span>
 <span class="w">        </span><span class="n">amplitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">intensity</span><span class="p">);</span><span class="w">    </span>
 <span class="w">        </span><span class="n">v</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amplitude</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cosf</span><span class="p">(</span><span class="n">phase</span><span class="p">);</span><span class="w">  </span>
 <span class="w">        </span><span class="n">v</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amplitude</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sinf</span><span class="p">(</span><span class="n">phase</span><span class="p">);</span><span class="w">  </span>
 <span class="w">        </span><span class="n">GPU_envelope</span><span class="o">[</span><span class="n">IDX_padded</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span><span class="w">   </span>
-</pre>
+</pre></div>
+
 <p>But let's leave implementation for now and talk a bit about discretization.</p>
 <h4>Convolution theorem</h4>
 <p>It is of course tempting to use Fourier convolution theorem in order to compute the outlined convolution
@@ -170,6 +172,9 @@ $$F(\xi) = \int_{-\infty}^{\infty} f(x) e^{-i 2 \pi x \xi} \mathrm{d}x \approx \
 <li class="previous">
                 <a href="tomographic-notes-1-geometric-conventions.html" rel="prev" title="Tomographic notes 1 Geometric conventions">Previous post</a>
             </li>
+            <li class="next">
+                <a href="working-with-kct-cbct-6-parallel-beam-geometry-2d.html" rel="next" title="Working with KCT CBCT 6 Parallel beam geometry 2D">Next post</a>
+            </li>
         </ul></nav></aside><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML" integrity="sha384-3lJUsx1TJHt7BA4udB5KPnDrlkO8T6J6v/op7ui0BbCjvZ9WqV4Xm6DTP6kQ/iBH" crossorigin="anonymous"></script><script type="text/x-mathjax-config">
 MathJax.Hub.Config({
     tex2jax: {
@@ -183,10 +188,9 @@ MathJax.Hub.Config({
     }
 });
 </script></article><!--End of body content--><footer id="footer">
-            Contents © 2024         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-%2415-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
+            Contents © 2026         <a href="mailto:kulvait%20at%20gmail%20dot%20com">VK</a> - <a href="https://kulvait.github.io/donate/?amount=15&amp;currency=USD"> <img src="https://img.shields.io/badge/donate-$15-blue.svg" alt="Thank you"></a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br><a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png">   </a><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">KCT framework wiki and blog</span> by <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Vojtěch Kulvait</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>. <br>
 KCT framework itself is licensed under the terms of GNU GPL3 license. <br>
 Any data provided on this site or within the KCT framework may be subject to different licensing arrangements.
-
 
             
             
